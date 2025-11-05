@@ -1,4 +1,4 @@
-#if defined(ENABLE_DEBUG) && !defined(ENABLE_DEBUG_LCD)
+#if defined(ENABLE_DEBUG) && !defined(ENABLE_DEBUG_SCREEN_RENDERER)
 #undef ENABLE_DEBUG
 #endif
 
@@ -198,7 +198,7 @@ static int png_draw(PNGDRAW *pDraw)
   uint16_t lineBuffer[MAX_IMAGE_WIDTH];
   png.getLineAsRGB565(pDraw, lineBuffer, PNG_RGB565_BIG_ENDIAN, 0xffffffff);
   state->tft->pushImage(state->xpos, state->ypos + pDraw->y, pDraw->iWidth, 1, lineBuffer);
-  return 0;
+  return 1;
 }
 
 #endif // ENABLE_SCREEN_LCD_TFT
