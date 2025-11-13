@@ -6,6 +6,7 @@
 #include "screen_boot.h"
 #include "screen_charge.h"
 #include "screen_lock.h"
+#include "screen_FSMessage.h"
 
 class ScreenFactory {
 public:
@@ -19,6 +20,8 @@ public:
       case SCREEN_LOCK:
         return new LockScreen(screen, evse, scheduler, manual);
       // Add additional screen types here
+      case SCREEN_FSMESSAGE:
+        return new FSMessageScreen(screen, evse, scheduler, manual);
       default:
         return nullptr;
     }

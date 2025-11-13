@@ -9,6 +9,7 @@
 #include "screens/screen_boot.h"
 #include "screens/screen_charge.h"
 #include "screens/screen_lock.h"
+#include "screens/screen_FSMessage.h"
 #include "lcd_common.h"
 
 ScreenManager::ScreenManager(TFT_eSPI &screen, EvseManager &evse, Scheduler &scheduler, ManualOverride &manual) :
@@ -49,6 +50,7 @@ void ScreenManager::initializeScreens()
   _screens[SCREEN_CHARGE] = new ChargeScreen(_screen, _evse, _scheduler, _manual);
   _screens[SCREEN_LOCK] = new LockScreen(_screen, _evse, _scheduler, _manual);
   // Initialize additional screens as needed
+  _screens[SCREEN_FSMESSAGE] = new FSMessageScreen(_screen, _evse, _scheduler, _manual);
 }
 
 void ScreenManager::setScreen(ScreenType screen)
