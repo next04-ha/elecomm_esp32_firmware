@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include <MicroTasks.h>
 
-#define BUZZER_PIN 33
+#define BUZZER_PIN 32
 #define BUZZER_ON_STATE HIGH
 
 class BuzzerManagerTask : public MicroTasks::Task {
@@ -52,9 +52,9 @@ public:
     void suonaSequenza(const char* sequenza);
 
     struct Suoni {
-        static constexpr const char* avvio = ". _";
+        static constexpr const char* avvio = ". _ .";
         static constexpr const char* carta_accettata = ". .";
-        static constexpr const char* carta_nonRiconosciuta = "_ _ .";
+        static constexpr const char* carta_nonRiconosciuta = "___";
     };
 };
 

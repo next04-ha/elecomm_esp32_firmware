@@ -83,14 +83,15 @@ void BuzzerManagerTask::suonaSequenza(const char* sequenza) {
         }
     }
     //stampa seriale suono inviato
+    Serial.printf("Buzzer[pin=%d]: suonaSequenza ", BUZZER_PIN);
     if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::avvio) == 0){
-        Serial.printf("Buzzer: suonaSequenza 'avvio'\n");
+        Serial.printf("'avvio'\n");
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_accettata) == 0){
-        Serial.printf("Buzzer: suonaSequenza 'carta accettata'\n");
+        Serial.printf("'carta accettata'\n");
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_nonRiconosciuta) == 0){
-        Serial.printf("Buzzer: suonaSequenza 'carta non riconosciuta'\n");
+        Serial.printf("'carta non riconosciuta'\n");
     }else{
-        Serial.printf("Buzzer: suonaSequenza personalizzata \"%s\"\n", sequenza);
+        Serial.printf("personalizzata \"%s\"\n", sequenza);
     }
 }
 
