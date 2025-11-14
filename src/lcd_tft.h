@@ -109,6 +109,12 @@ class LcdTask : public MicroTasks::Task
     void fill_screen(uint16_t color) {
       _screen.fillScreen(color);
     }
+
+    //INIZIO MODIFICA ELECOMM
+    ScreenManager* getScreenManager() {
+        return _screenManager;
+    }
+    //FINE MODIFICA ELECOMM
 };
 
 extern LcdTask lcd;

@@ -11,7 +11,8 @@ void LcdTftManagerTask::begin() {
 }
 
 void LcdTftManagerTask::mostraMessaggioTemporaneo(const char* messaggio, unsigned long durataMs) {
-    lcd.fill_screen(TFT_BLUE);
+    //lcd.fill_screen(TFT_BLUE);
+    
 
     // Calcola centro dello schermo
 #if defined(TFT_WIDTH) && defined(TFT_HEIGHT)
@@ -51,4 +52,18 @@ void LcdTftManagerTask::coloraSchermo(int colore, unsigned long durataMs) {
 
 void LcdTftManagerTask::mostraSchermataPrincipale() {
     begin();
+}
+
+
+
+void LcdTftManagerTask::showFSMessage(const char* messaggio, unsigned long durataMs)
+{
+    Serial.println("dentro LcdTftManagerTask::showFSMessage"); // debug
+
+    if(!lcd.getScreenManager()) return;
+    Serial.println("superato controllo su _screenManager"); // debug
+
+    // Usa la wrapper per esporre il metodo showFSMessage
+    ScreenManagerWrapper wrapper(lcd.getScreenManager());
+    wrapper.showFSMessage(String(messaggio), durataMs);
 }
