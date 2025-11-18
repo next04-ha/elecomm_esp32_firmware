@@ -1,6 +1,7 @@
 #include "BuzzerManagerTask.h"
 #include "LcdTftManagerTask.h"
 #include <Arduino.h>
+#include "screens/screen_manager.h"
 
 BuzzerManagerTask buzzer(BUZZER_PIN, true);
 
@@ -84,18 +85,27 @@ void BuzzerManagerTask::suonaSequenza(const char* sequenza) {
         }
     }
     //stampa seriale suono inviato + schermata
+ScreenType currentScreen = lcd.getScreenManager()->getCurrentScreen();
+
     lcdTftManager.begin();
     Serial.printf("Buzzer[pin=%d]: suonaSequenza ", BUZZER_PIN);
     if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::avvio) == 0){
         Serial.printf("'avvio'                  (%s)\n", BuzzerManagerTask::Suoni::avvio);
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_accettata) == 0){
         Serial.printf("'carta accettata'        (%s)\n", BuzzerManagerTask::Suoni::carta_accettata);
-        lcdTftManager.showFSMessage("carta accettata", 1000);
+        //lcdTftManager.showFSMessage("carta accettata", 1000);
         //lcdTftManager.coloraSchermo(TFT_GREEN, 500);
+        lcd.getScreenManager()->setScreen(SCREEN_FSMESSAGE);
+        //delay(2000);
+        //lcd.getScreenManager()->setScreen(SCREEN_CHARGE);
+        
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_nonRiconosciuta) == 0){
         Serial.printf("'carta non riconosciuta' (%s)\n", BuzzerManagerTask::Suoni::carta_nonRiconosciuta);
-        lcdTftManager.showFSMessage("carta non riconosciuta", 1000);
+        //lcdTftManager.showFSMessage("carta non riconosciuta", 1000);
         //lcdTftManager.coloraSchermo(TFT_RED, 500);
+        lcd.getScreenManager()->setScreen(SCREEN_FSMESSAGE);
+        //delay(2000);
+        //lcd.getScreenManager()->setScreen(SCREEN_CHARGE);
     }else{
         Serial.printf("personalizzata (%s)\n", sequenza);
     }

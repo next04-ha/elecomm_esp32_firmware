@@ -14,7 +14,7 @@ public:
     void coloraSchermo(int colore, unsigned long durataMs);
     void mostraSchermataPrincipale();
     // Mostra un messaggio full-screen utilizzando la schermata FSMessage
-    void showFSMessage(const char* messaggio, unsigned long durataMs);
+    //void showFSMessage(const char* messaggio, unsigned long durataMs);
 
     // Funzione comoda per ottenere la schermata FSMessage
     FSMessageScreen* getFSMessageScreen() {
@@ -24,11 +24,11 @@ public:
         return static_cast<FSMessageScreen*>(scr);
     }
 };
-
+/*
 class ScreenManagerWrapper {
 public:
     ScreenManagerWrapper(ScreenManager* sm) : _sm(sm) {}
-    void showFSMessage(const String &msg, unsigned long timeout = FS_MESSAGE_TIMEOUT) {
+    void showFSMessage(const String &msg, unsigned long timeout = 1000) {
         Serial.print("ScreenManagerWrapper::showFSMessage called\n");//////////
         DBUGF(" _sm=%p", _sm);
         if(!_sm) return;
@@ -45,6 +45,6 @@ public:
 private:
     ScreenManager* _sm;
 };
-
+*/
 // dichiarazione globale (così puoi usare lcdManager ovunque)
 extern LcdTftManagerTask lcdTftManager;

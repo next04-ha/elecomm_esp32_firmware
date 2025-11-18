@@ -46,16 +46,17 @@ void LcdTftManagerTask::coloraSchermo(int colore, unsigned long durataMs) {
     delay(durataMs);
 
     // Torna alla schermata precedente
+    /*
     lcd.fill_screen(TFT_BGR);
-    begin();
+    begin();*/
 }
 
 void LcdTftManagerTask::mostraSchermataPrincipale() {
-    begin();
+    lcd.getScreenManager()->setScreen(SCREEN_CHARGE);
 }
 
 
-
+/*
 void LcdTftManagerTask::showFSMessage(const char* messaggio, unsigned long durataMs)
 {
     Serial.println("dentro LcdTftManagerTask::showFSMessage"); // debug
@@ -66,4 +67,4 @@ void LcdTftManagerTask::showFSMessage(const char* messaggio, unsigned long durat
     // Usa la wrapper per esporre il metodo showFSMessage
     ScreenManagerWrapper wrapper(lcd.getScreenManager());
     wrapper.showFSMessage(String(messaggio), durataMs);
-}
+}*/
