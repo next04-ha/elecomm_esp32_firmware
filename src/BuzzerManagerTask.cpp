@@ -90,11 +90,11 @@ void BuzzerManagerTask::suonaSequenza(const char* sequenza) {
         Serial.printf("'avvio'                  (%s)\n", BuzzerManagerTask::Suoni::avvio);
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_accettata) == 0){
         Serial.printf("'carta accettata'        (%s)\n", BuzzerManagerTask::Suoni::carta_accettata);
-        lcdTftManager.showFSMessage("carta accettata", 1000);
+        lcdTftManager.showFSMessage("carta accettata", 2000, TFT_GREEN);
         //lcdTftManager.coloraSchermo(TFT_GREEN, 500);
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_nonRiconosciuta) == 0){
         Serial.printf("'carta non riconosciuta' (%s)\n", BuzzerManagerTask::Suoni::carta_nonRiconosciuta);
-        lcdTftManager.showFSMessage("carta non riconosciuta", 1000);
+        lcdTftManager.showFSMessage("carta non riconosciuta", 2000, TFT_RED);
         //lcdTftManager.coloraSchermo(TFT_RED, 500);
     }else{
         Serial.printf("personalizzata (%s)\n", sequenza);

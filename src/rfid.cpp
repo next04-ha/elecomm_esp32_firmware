@@ -41,6 +41,7 @@ void RfidTask::setup(){
 }
 
 void RfidTask::scanCard(String& uid){
+    Serial.println("scanCard()");
     if(waitingForTag){
         waitingForTag = false;
         lcd.display("Tag detected", 0, 0, 0, LCD_CLEAR_LINE | LCD_DISPLAY_NOW);
