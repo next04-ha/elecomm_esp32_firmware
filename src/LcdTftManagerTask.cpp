@@ -10,36 +10,6 @@ void LcdTftManagerTask::begin() {
     DBUGF("After lcd.begin: %d", ESPAL.getFreeHeap());
 }
 
-void LcdTftManagerTask::mostraMessaggioTemporaneo(const char* messaggio, unsigned long durataMs) {
-    //lcd.fill_screen(TFT_BLUE);
-    
-
-    // Calcola centro dello schermo
-#if defined(TFT_WIDTH) && defined(TFT_HEIGHT)
-    int screen_w = TFT_WIDTH;
-    int screen_h = TFT_HEIGHT;
-#elif defined(LCD_WIDTH) && defined(LCD_HEIGHT)
-    int screen_w = LCD_WIDTH;
-    int screen_h = LCD_HEIGHT;
-#else
-    int screen_w = 240; // fallback
-    int screen_h = 320;
-#endif
-
-    const int FONT_W = 6;
-    const int FONT_H = 16;
-    int x = screen_w / 2 - (strlen(messaggio) * FONT_W) / 2;
-    int y = screen_h / 2 - (FONT_H / 2);
-
-    lcd.display(messaggio, x, y, durataMs, LCD_DISPLAY_NOW);
-
-    delay(durataMs);
-
-    // Torna alla schermata precedente
-    lcd.fill_screen(TFT_WHITE);
-    mostraSchermataPrincipale();
-}
-
 void LcdTftManagerTask::coloraSchermo(int colore, unsigned long durataMs) {
     lcd.fill_screen(colore);
 
@@ -56,14 +26,22 @@ void LcdTftManagerTask::mostraSchermataPrincipale() {
 
 
 
-void LcdTftManagerTask::showFSMessage(const char* messaggio, unsigned long durataMs)
+void LcdTftManagerTask::showFSMessage(const char* messaggio, unsigned long durataMs,
+                   uint32_t bg_color, uint8_t text_size)
 {
-    Serial.println("dentro LcdTftManagerTask::showFSMessage"); // debug
+    Serial.println("[LcdTftManagerTask::showFSMessage] chiamata"); // debug
+    
+    /*
+    if(lcd.getScreenManager()->getCurrentScreen() && 
+        lcd.getScreenManager()->getCurrentScreen() == SCREEN_FSMESSAGE){
+        return;
+        //se sono già nella schermata non devo essere chiamato
+    }*/
 
     if(!lcd.getScreenManager()) return;
-    Serial.println("superato controllo su _screenManager"); // debug
+    Serial.println("[LcdTftManagerTask::showFSMessage] superato controllo su _screenManager"); // debug
 
     // Usa la wrapper per esporre il metodo showFSMessage
     ScreenManagerWrapper wrapper(lcd.getScreenManager());
-    wrapper.showFSMessage(String(messaggio), durataMs);
+    wrapper.showFSMessage(String(messaggio), durataMs, bg_color, text_size);
 }

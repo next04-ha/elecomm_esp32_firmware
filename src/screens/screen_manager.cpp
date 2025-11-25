@@ -99,6 +99,28 @@ unsigned long ScreenManager::update()
     nextUpdate = _screens[_current_screen]->update();
   }
 
+  //MODIFICA NEXT
+  // Handle automatic exit from FSMessage screen when timeout expires
+  if (_current_screen == SCREEN_FSMESSAGE) {
+    FSMessageScreen* fs = static_cast<FSMessageScreen*>(_screens[SCREEN_FSMESSAGE]);
+    if (fs) {
+      // Only switch back to CHARGE if FSMessage is inactive and it has been active for at least 50ms
+      static unsigned long fsInactiveSince = 0;
+
+      if (!fs->isActive()) {
+        if (fsInactiveSince == 0) {
+          fsInactiveSince = millis();
+        } else if (millis() - fsInactiveSince >= 50) {
+          setScreen(SCREEN_CHARGE);
+          fsInactiveSince = 0;
+        }
+      } else {
+        fsInactiveSince = 0;
+      }
+    }
+  }// End FSMessage handling
+  //FINE MODIFICA NEXT
+
 #ifdef TFT_BACKLIGHT_TIMEOUT_MS
   bool vehicle_state = _evse.isVehicleConnected();
   uint8_t evse_state = _evse.getEvseState();

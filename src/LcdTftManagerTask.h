@@ -10,11 +10,11 @@
 class LcdTftManagerTask {
 public:
     void begin();
-    void mostraMessaggioTemporaneo(const char* messaggio, unsigned long durataMs);
     void coloraSchermo(int colore, unsigned long durataMs);
     void mostraSchermataPrincipale();
     // Mostra un messaggio full-screen utilizzando la schermata FSMessage
-    void showFSMessage(const char* messaggio, unsigned long durataMs);
+    void showFSMessage(const char* messaggio, unsigned long durataMs,
+                   uint32_t _bg_color=TFT_OPENEVSE_BACK, uint8_t _text_size=1);
 
     // Funzione comoda per ottenere la schermata FSMessage
     FSMessageScreen* getFSMessageScreen() {
@@ -28,17 +28,20 @@ public:
 class ScreenManagerWrapper {
 public:
     ScreenManagerWrapper(ScreenManager* sm) : _sm(sm) {}
-    void showFSMessage(const String &msg, unsigned long timeout = FS_MESSAGE_TIMEOUT) {
-        Serial.print("ScreenManagerWrapper::showFSMessage called\n");//////////
+
+    void showFSMessage(const String &msg, unsigned long timeout = FS_MESSAGE_TIMEOUT, 
+                        uint32_t bg_color = TFT_OPENEVSE_BACK, uint8_t text_size = 1) 
+    {
+        Serial.print("[ScreenManagerWrapper::showFSMessage] chiamata\n");//////////
         DBUGF(" _sm=%p", _sm);
         if(!_sm) return;
         FSMessageScreen* fs = static_cast<FSMessageScreen*>(_sm->getScreen(SCREEN_FSMESSAGE));
         DBUGF(" FSMessageScreen ptr=%p", fs);
-        Serial.printf(" FSMessageScreen ptr=%p", fs);//////////
+        Serial.printf("[ScreenManagerWrapper::showFSMessage] FSMessageScreen ptr=%p", fs);//////////
         DBUGF(" Message='%s' timeout=%lu", msg.c_str(), timeout);
-        Serial.printf(" Message='%s' timeout=%lu", msg.c_str(), timeout);//////////
+        Serial.printf(" Message='%s' timeout=%lu\n", msg.c_str(), timeout);//////////
         if(fs) {
-            fs->showMessage(msg, timeout);
+            fs->showMessage(msg, timeout, bg_color, text_size);
             _sm->setScreen(SCREEN_FSMESSAGE);
         }
     }
