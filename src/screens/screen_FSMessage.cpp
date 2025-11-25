@@ -31,6 +31,7 @@ unsigned long FSMessageScreen::update()
                              _bg_color,   //colore dello sfondo del testo
                              false,        //se avere lo sfondo del testo
                              _text_size,
+>>>>>>> 7482e3801abbeb94b3a839bf80e90b8335f20f0b
                              _screen);
     _needsRedraw = false;
   }

@@ -41,7 +41,11 @@ void RfidTask::setup(){
 }
 
 void RfidTask::scanCard(String& uid){
+<<<<<<< HEAD
+    //Serial.println("scanCard()");
+=======
     Serial.println("scanCard()");
+>>>>>>> 7482e3801abbeb94b3a839bf80e90b8335f20f0b
     if(waitingForTag){
         waitingForTag = false;
         lcd.display("Tag detected", 0, 0, 0, LCD_CLEAR_LINE | LCD_DISPLAY_NOW);
@@ -60,6 +64,7 @@ void RfidTask::scanCard(String& uid){
         // Prima: whitelist hardcoded
         static const char* whitelist[] = {
             // Example UID, replace with actual allowed UIDs
+            "04505712841190"
         };
 
         for (const char* allowed : whitelist) {
