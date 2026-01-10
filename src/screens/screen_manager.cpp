@@ -9,6 +9,7 @@
 #include "screens/screen_boot.h"
 #include "screens/screen_charge.h"
 #include "screens/screen_lock.h"
+#include "screens/screen_FSMessage.h"
 #include "lcd_common.h"
 
 ScreenManager::ScreenManager(TFT_eSPI &screen, EvseManager &evse, Scheduler &scheduler, ManualOverride &manual) :
@@ -49,6 +50,7 @@ void ScreenManager::initializeScreens()
   _screens[SCREEN_CHARGE] = new ChargeScreen(_screen, _evse, _scheduler, _manual);
   _screens[SCREEN_LOCK] = new LockScreen(_screen, _evse, _scheduler, _manual);
   // Initialize additional screens as needed
+  _screens[SCREEN_FSMESSAGE] = new FSMessageScreen(_screen, _evse, _scheduler, _manual);
 }
 
 void ScreenManager::setScreen(ScreenType screen)
@@ -96,6 +98,28 @@ unsigned long ScreenManager::update()
   if (_screens[_current_screen]) {
     nextUpdate = _screens[_current_screen]->update();
   }
+
+  //MODIFICA NEXT
+  // Handle automatic exit from FSMessage screen when timeout expires
+  if (_current_screen == SCREEN_FSMESSAGE) {
+    FSMessageScreen* fs = static_cast<FSMessageScreen*>(_screens[SCREEN_FSMESSAGE]);
+    if (fs) {
+      // Only switch back to CHARGE if FSMessage is inactive and it has been active for at least 50ms
+      static unsigned long fsInactiveSince = 0;
+
+      if (!fs->isActive()) {
+        if (fsInactiveSince == 0) {
+          fsInactiveSince = millis();
+        } else if (millis() - fsInactiveSince >= 50) {
+          setScreen(SCREEN_CHARGE);
+          fsInactiveSince = 0;
+        }
+      } else {
+        fsInactiveSince = 0;
+      }
+    }
+  }// End FSMessage handling
+  //FINE MODIFICA NEXT
 
 #ifdef TFT_BACKLIGHT_TIMEOUT_MS
   bool vehicle_state = _evse.isVehicleConnected();

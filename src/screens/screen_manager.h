@@ -9,6 +9,8 @@ enum ScreenType {
   SCREEN_BOOT,
   SCREEN_CHARGE,
   SCREEN_LOCK,   // Lock screen when EVSE is disabled
+
+  SCREEN_FSMESSAGE,
   // Add other screen types here as needed
   SCREEN_COUNT
 };
@@ -33,6 +35,14 @@ public:
   // Set WiFi mode on the charge screen
   void setWifiMode(bool client, bool connected);
 
+  //INIZIO MOFIFICA ELECOMM
+    // Ritorna un puntatore a qualsiasi schermata dato il tipo
+    ScreenBase* getScreen(ScreenType type) {
+        if(type < SCREEN_COUNT) return _screens[type];
+        return nullptr;
+    }
+  //FINE MOFIFICA ELECOMM
+  
 #ifdef TFT_BACKLIGHT_TIMEOUT_MS
   void wakeBacklight();
   void timeoutBacklight();

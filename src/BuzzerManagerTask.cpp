@@ -1,4 +1,5 @@
 #include "BuzzerManagerTask.h"
+#include "LcdTftManagerTask.h"
 #include <Arduino.h>
 
 BuzzerManagerTask buzzer(BUZZER_PIN, true);
@@ -82,16 +83,26 @@ void BuzzerManagerTask::suonaSequenza(const char* sequenza) {
             case ' ': enqueueBeep(0, 150); break;
         }
     }
-    //stampa seriale suono inviato
+    //stampa seriale suono inviato + schermata
+    lcdTftManager.begin();
     Serial.printf("Buzzer[pin=%d]: suonaSequenza ", BUZZER_PIN);
     if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::avvio) == 0){
-        Serial.printf("'avvio'\n");
+        Serial.printf("'avvio'                  (%s)\n", BuzzerManagerTask::Suoni::avvio);
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_accettata) == 0){
-        Serial.printf("'carta accettata'\n");
+        Serial.printf("'carta accettata'        (%s)\n", BuzzerManagerTask::Suoni::carta_accettata);
+<<<<<<< HEAD
     }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_nonRiconosciuta) == 0){
-        Serial.printf("'carta non riconosciuta'\n");
+        Serial.printf("'carta non riconosciuta' (%s)\n", BuzzerManagerTask::Suoni::carta_nonRiconosciuta);
+=======
+        lcdTftManager.showFSMessage("carta accettata", 2000, TFT_GREEN);
+        //lcdTftManager.coloraSchermo(TFT_GREEN, 500);
+    }else if(strcasecmp(sequenza, BuzzerManagerTask::Suoni::carta_nonRiconosciuta) == 0){
+        Serial.printf("'carta non riconosciuta' (%s)\n", BuzzerManagerTask::Suoni::carta_nonRiconosciuta);
+        lcdTftManager.showFSMessage("carta non riconosciuta", 2000, TFT_RED);
+        //lcdTftManager.coloraSchermo(TFT_RED, 500);
+>>>>>>> 7482e3801abbeb94b3a839bf80e90b8335f20f0b
     }else{
-        Serial.printf("personalizzata \"%s\"\n", sequenza);
+        Serial.printf("personalizzata (%s)\n", sequenza);
     }
 }
 
